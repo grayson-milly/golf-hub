@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import HomeScreen from './src/screens/HomeScreen';
 import RoundsScreen from './src/screens/RoundsScreen';
 import DrillsScreen from './src/screens/DrillsScreen';
+import StatsScreen from './src/screens/StatsScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -22,6 +23,7 @@ export default function App() {
             const icons = {
               Home: focused ? 'home' : 'home-outline',
               Rounds: focused ? 'golf' : 'golf-outline',
+              Stats: focused ? 'stats-chart' : 'stats-chart-outline',
               Drills: focused ? 'barbell' : 'barbell-outline',
             };
             return <Ionicons name={icons[route.name]} size={size} color={color} />;
@@ -30,6 +32,7 @@ export default function App() {
       >
         <Tab.Screen name="Home" component={HomeScreen} />
         <Tab.Screen name="Rounds" component={RoundsScreen} />
+        <Tab.Screen name="Stats" component={StatsScreen} />
         <Tab.Screen name="Drills" component={DrillsScreen} />
       </Tab.Navigator>
     </NavigationContainer>
