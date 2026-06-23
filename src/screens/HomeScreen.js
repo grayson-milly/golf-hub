@@ -1,18 +1,32 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { getStoredGolfer } from '../services/ghin';
 
 export default function HomeScreen() {
+  const [golfer, setGolfer] = useState(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      getStoredGolfer().then(setGolfer);
+    }, [])
+  );
+
+  const handicap = golfer?.handicap_index ?? '--';
+  const name = golfer ? `Welcome back, ${golfer.first_name}!` : 'Golf Hub';
+  const subtitle = golfer ? `GHIN #${golfer.ghin}` : 'Your personal golf dashboard';
+
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Golf Hub</Text>
-        <Text style={styles.subtitle}>Your personal golf dashboard</Text>
+        <Text style={styles.title}>{name}</Text>
+        <Text style={styles.subtitle}>{subtitle}</Text>
       </View>
 
       <View style={styles.card}>
         <Text style={styles.cardLabel}>Current Handicap Index</Text>
-        <Text style={styles.handicap}>--</Text>
-        <Text style={styles.cardNote}>Connect GHIN to sync</Text>
+        <Text style={styles.handicap}>{handicap}</Text>
+        {!golfer && <Text style={styles.cardNote}>Tap "GHIN" tab to connect your account</Text>}
       </View>
 
       <View style={styles.section}>
@@ -45,7 +59,7 @@ function SGStat({ label, value }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },
   header: { backgroundColor: '#2d6a4f', padding: 24, paddingTop: 48 },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#fff' },
+  title: { fontSize: 26, fontWeight: 'bold', color: '#fff' },
   subtitle: { fontSize: 14, color: '#b7e4c7', marginTop: 4 },
   card: {
     backgroundColor: '#fff',
