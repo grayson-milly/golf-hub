@@ -7,6 +7,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import RoundsScreen from './src/screens/RoundsScreen';
 import DrillsScreen from './src/screens/DrillsScreen';
 import StatsScreen from './src/screens/StatsScreen';
+import GHINScreen from './src/screens/GHINScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -25,6 +26,7 @@ export default function App() {
               Rounds: focused ? 'golf' : 'golf-outline',
               Stats: focused ? 'stats-chart' : 'stats-chart-outline',
               Drills: focused ? 'barbell' : 'barbell-outline',
+              GHIN: focused ? 'person-circle' : 'person-circle-outline',
             };
             return <Ionicons name={icons[route.name]} size={size} color={color} />;
           },
@@ -34,6 +36,7 @@ export default function App() {
         <Tab.Screen name="Rounds" component={RoundsScreen} />
         <Tab.Screen name="Stats" component={StatsScreen} />
         <Tab.Screen name="Drills" component={DrillsScreen} />
+        <Tab.Screen name="GHIN" component={GHINScreen} />
       </Tab.Navigator>
     </NavigationContainer>
   );
