@@ -1,20 +1,37 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+
+import HomeScreen from './src/screens/HomeScreen';
+import RoundsScreen from './src/screens/RoundsScreen';
+import DrillsScreen from './src/screens/DrillsScreen';
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          headerShown: false,
+          tabBarActiveTintColor: '#2d6a4f',
+          tabBarInactiveTintColor: '#aaa',
+          tabBarStyle: { paddingBottom: 4 },
+          tabBarIcon: ({ focused, color, size }) => {
+            const icons = {
+              Home: focused ? 'home' : 'home-outline',
+              Rounds: focused ? 'golf' : 'golf-outline',
+              Drills: focused ? 'barbell' : 'barbell-outline',
+            };
+            return <Ionicons name={icons[route.name]} size={size} color={color} />;
+          },
+        })}
+      >
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Rounds" component={RoundsScreen} />
+        <Tab.Screen name="Drills" component={DrillsScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
